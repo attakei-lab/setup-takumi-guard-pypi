@@ -45,6 +45,7 @@ runs:
         if [ "$SET_INDEX_URL" != "false" ]; then
           # Set PIP_INDEX_URL for pip, uv, and any PEP 503 compliant client
           echo "PIP_INDEX_URL=${REGISTRY_URL}/simple/" >> "$GITHUB_ENV"
+          echo "UV_INDEX_URL=${REGISTRY_URL}/simple/" >> "$GITHUB_ENV"
           echo "::notice::PyPI index set to ${REGISTRY_URL}/simple/"
         fi
 
@@ -123,6 +124,7 @@ runs:
 
         echo "::add-mask::${AUTHENTICATED_URL}"
         echo "PIP_INDEX_URL=${AUTHENTICATED_URL}" >> "$GITHUB_ENV"
+        echo "UV_INDEX_URL=${AUTHENTICATED_URL}" >> "$GITHUB_ENV"
 
         # Calculate expiration timestamp (Linux date -d, macOS date -v fallback)
         EXPIRES_AT=$(date -u -d "+${EXPIRES_IN_ACTUAL} seconds" +%Y-%m-%dT%H:%M:%SZ 2>/dev/null || \
